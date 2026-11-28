@@ -726,6 +726,13 @@ switchable ports). The panel keeps running over Wi-Fi while the USB power is off
   on its own.
 - Ending processes is limited to your own session, never touches a list of Windows-critical processes, and can be
   switched off in the processes widget's options.
+- **Ask for the phone's fingerprint or screen lock before actions** (Settings › General › Display, off by default): shortcuts,
+  Allow on an AI agent's prompt, dictation, opening apps, ending processes, starting games, Docker and Home Assistant
+  toggles, Control Deck actions and power buttons, OBS and Discord screen sharing wait for the phone's fingerprint, face
+  or PIN. Deny and everything that only shows information stay instant. One unlock lasts **Unlock lasts (s)** (120 by
+  default, 0 asks every time) and ends when the panel leaves the screen. The phone needs a screen lock; without one these
+  actions are refused. The switch lives on the computer, so someone holding the unlocked phone cannot turn it off. The
+  check runs in the app, so it protects a phone left on the desk, not a paired key copied off the phone.
 - **AI agent permission prompts** are opt-in. Codex and Claude Code hooks only post the request to the agent on `127.0.0.1`; the
   phone can only answer allow or deny for that one request.
 - **OpenCode permission prompts** (opt-in, off by default) are read from OpenCode's background service on `127.0.0.1`,

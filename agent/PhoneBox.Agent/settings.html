@@ -839,6 +839,13 @@ nav a.on::before { color: var(--accent); }
             <input type="number" data-bind="display.standbyGraceSec" data-type="int" min="3" max="600" step="1">
             <span class="hint" data-i18n="s.display.standbyGraceHint">Absorbs a reboot or a network hiccup.</span>
           </div>
+          <label class="check"><input type="checkbox" data-bind="display.actionLock"> <span data-i18n="s.display.actionLock">Ask for the phone's fingerprint or screen lock before actions</span></label>
+          <span class="hint" style="display:block;margin:-4px 0 10px" data-i18n="s.display.actionLockHint">Shortcuts, Allow on a coding agent's prompt, dictation, opening apps, ending processes and starting games wait for the phone's fingerprint, face or PIN. Deny and everything that only shows information still work at once. Set up a screen lock on the phone first: without one, these actions are refused. It can only be turned off here, not on the phone.</span>
+          <div class="field" style="max-width:170px">
+            <label data-i18n="s.display.actionLockGrace">Unlock lasts (s)</label>
+            <input type="number" data-bind="display.actionLockGraceSec" data-type="int" min="0" max="900" step="1">
+            <span class="hint" data-i18n="s.display.actionLockGraceHint">0 asks before every action.</span>
+          </div>
           <div class="field" style="max-width:420px"><label data-i18n="s.display.timeFormat">Time format</label>
           <select data-bind="display.hour12" data-type="hour12"><option value="false" data-i18n="s.display.h24">24-hour (14:05)</option><option value="true" data-i18n="s.display.h12">12-hour (2:05 PM)</option><option value="auto" data-i18n="s.display.orientation.auto">Follow the phone</option></select></div>
         <label class="check"><input type="checkbox" data-bind="display.showSeconds"> <span data-i18n="s.display.showSeconds">Show seconds on the clock</span></label>

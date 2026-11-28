@@ -50,4 +50,7 @@
     <string name="bridge_last_off">Ultima notifica: l\'interruttore delle notifiche del Mac è disattivato</string>
     <string name="bridge_last_failed">L\'ultima notifica non ha raggiunto il Mac; viene conservata per due minuti</string>
     <string name="bridge_access_idle">L\'accesso alle notifiche è consentito, ma Android non ha ancora avviato l\'ascoltatore. Riapri questa schermata o controlla l\'impostazione della batteria di PhoneBox.</string>
+    <string name="action_lock_title">Conferma la tua identità</string>
+    <string name="action_lock_subtitle">PhoneBox ne ha bisogno per agire sul computer</string>
+    <string name="action_lock_no_lock">Imposta prima un blocco schermo su questo telefono. PhoneBox lo chiede prima di agire sul computer.</string>
 </resources>

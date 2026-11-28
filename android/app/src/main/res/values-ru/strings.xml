@@ -50,4 +50,7 @@
     <string name="bridge_last_off">Последнее уведомление: переключатель уведомлений на Mac выключен</string>
     <string name="bridge_last_failed">Последнее уведомление не дошло до Mac; оно хранится две минуты</string>
     <string name="bridge_access_idle">Доступ к уведомлениям разрешён, но Android ещё не запустил слушатель. Откройте этот экран снова или проверьте настройки батареи PhoneBox.</string>
+    <string name="action_lock_title">Подтвердите, что это вы</string>
+    <string name="action_lock_subtitle">Это нужно PhoneBox, чтобы выполнить действие на компьютере</string>
+    <string name="action_lock_no_lock">Сначала настройте блокировку экрана на этом телефоне. PhoneBox запрашивает её перед действиями на компьютере.</string>
 </resources>

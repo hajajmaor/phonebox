@@ -50,4 +50,7 @@
     <string name="bridge_last_off">Poslední oznámení: přepínač oznámení v Macu je vypnutý</string>
     <string name="bridge_last_failed">Poslední oznámení se do Macu nedostalo; uchovává se dvě minuty</string>
     <string name="bridge_access_idle">Přístup k oznámením je povolen, ale Android ještě nespustil naslouchání. Otevřete tuto obrazovku znovu nebo zkontrolujte nastavení baterie PhoneBoxu.</string>
+    <string name="action_lock_title">Potvrďte, že jste to vy</string>
+    <string name="action_lock_subtitle">PhoneBox to potřebuje, aby mohl jednat na počítači</string>
+    <string name="action_lock_no_lock">Nejprve na tomto telefonu nastavte zámek obrazovky. PhoneBox o něj žádá, než na počítači něco provede.</string>
 </resources>

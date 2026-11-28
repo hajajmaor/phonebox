@@ -16,11 +16,14 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.hardware.biometrics.BiometricManager
+import android.hardware.biometrics.BiometricPrompt
 import android.os.Handler
 import android.os.Looper
 import android.os.BatteryManager
 import android.os.SystemClock
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -68,6 +71,15 @@ class MainActivity : Activity(), SensorEventListener {
     private val hasWeb get() = ::web.isInitialized
     private val panelLanguageTag = Regex("auto|[a-z]{2}(-[A-Za-z]{2,4})?")
     private val panelPreferences by lazy { getSharedPreferences("panel-ui", MODE_PRIVATE) }
+    /** The fingerprint / screen-lock check before actions on the computer (see [ActionLock]). The computer's setting is
+     *  kept here too, so it already holds after a restart before the panel has the settings again. */
+    private val actionLock by lazy {
+        ActionLock { SystemClock.elapsedRealtime() }.also {
+            it.configure(panelPreferences.getBoolean(ACTION_LOCK, false), panelPreferences.getInt(ACTION_LOCK_GRACE, ActionLock.DEFAULT_GRACE_SEC))
+        }
+    }
+    /** The answer awaited from the system's confirm-credential screen (Android 9 and older). */
+    private var credentialAnswer: ((Boolean) -> Unit)? = null
 
     private fun pairingContext(): Context {
         val tag = panelPreferences.getString("language", null) ?: return this
@@ -472,7 +484,7 @@ class MainActivity : Activity(), SensorEventListener {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val url = request.url
                 if (url.host == ASSET_HOST && url.path?.startsWith("/agent/") == true)
-                    return if (fromPanel(request)) proxy(request) else FORBIDDEN()
+                    return if (fromPanel(request)) checkedProxy(request) else FORBIDDEN()
                 val r = assetLoader.shouldInterceptRequest(url)
                 // the panel is made of ES modules, which need a JavaScript MIME type
                 if (r != null && url.path?.endsWith(".js") == true) r.mimeType = "text/javascript"
@@ -560,6 +572,57 @@ class MainActivity : Activity(), SensorEventListener {
     private fun fromPanel(req: WebResourceRequest): Boolean =
         req.requestHeaders.keys.any { it.equals(PANEL_HEADER, ignoreCase = true) } ||
             (req.method == "GET" && req.url.path in READ_ONLY_IMAGES)
+
+    /** [proxy], after the phone's own check for a request that acts on the computer, when the computer asks for one. */
+    private fun checkedProxy(req: WebResourceRequest): WebResourceResponse {
+        val path = req.url.path.orEmpty().removePrefix("/agent")
+        if (ActionLock.guards(req.method, path, req.url.getQueryParameter("decision")) &&
+            !actionLock.authorize(UNLOCK_WAIT_MS, ::askToUnlock)) return NOT_CONFIRMED()
+        return proxy(req)
+    }
+
+    /**
+     * Shows the system's check (fingerprint, face or the screen lock's PIN, pattern or password) and calls [done] with the
+     * result. Without a secure screen lock there is nothing to check against, so the action is refused and the phone says why.
+     */
+    private fun askToUnlock(done: (Boolean) -> Unit) = runOnUiThread {
+        if (destroyed || isFinishing) { done(false); return@runOnUiThread }
+        val keyguard = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+        if (!keyguard.isKeyguardSecure) {
+            Toast.makeText(this, R.string.action_lock_no_lock, Toast.LENGTH_LONG).show()
+            done(false)
+            return@runOnUiThread
+        }
+        val title = getString(R.string.action_lock_title)
+        val subtitle = getString(R.string.action_lock_subtitle)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val callback = object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = done(true)
+                // cancelled, locked out, no hardware: the prompt is gone (a single failed try keeps it open)
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) = done(false)
+            }
+            val builder = BiometricPrompt.Builder(this).setTitle(title).setSubtitle(subtitle)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+                builder.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+            else @Suppress("DEPRECATION") builder.setDeviceCredentialAllowed(true)
+            builder.build().authenticate(CancellationSignal(), mainExecutor, callback)
+        } else {
+            // Android 9 and older: the system's confirm-credential screen, which offers the fingerprint where the lock screen does
+            @Suppress("DEPRECATION") val intent = keyguard.createConfirmDeviceCredentialIntent(title, subtitle)
+            if (intent == null) { done(false); return@runOnUiThread }
+            credentialAnswer?.invoke(false)
+            credentialAnswer = done
+            startActivityForResult(intent, REQUEST_ACTION_UNLOCK)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_ACTION_UNLOCK) return
+        val answer = credentialAnswer
+        credentialAnswer = null
+        answer?.invoke(resultCode == RESULT_OK)
+    }
 
     private fun proxy(req: WebResourceRequest): WebResourceResponse {
         val path = req.url.encodedPath!!.removePrefix("/agent")
@@ -721,6 +784,7 @@ class MainActivity : Activity(), SensorEventListener {
 
     override fun onPause() {
         resumed = false
+        actionLock.lock() // screen off or another app: the next action asks again
         PhoneMediaMonitor.onChange = null
         dictation.cancel(0) // the microphone is never left open behind another app or a dark screen
         sensors?.unregisterListener(this)
@@ -951,6 +1015,16 @@ class MainActivity : Activity(), SensorEventListener {
             applyStandbySetting(mode, graceSec)
         }
 
+        /** The computer's display.actionLock and its grace, from the settings the panel received (see [ActionLock]). */
+        @JavascriptInterface
+        fun setActionLock(key: String, on: Boolean, graceSec: Int) {
+            if (!ok(key)) return
+            val grace = graceSec.coerceIn(0, ActionLock.MAX_GRACE_SEC)
+            actionLock.configure(on, grace)
+            if (panelPreferences.getBoolean(ACTION_LOCK, false) != on || panelPreferences.getInt(ACTION_LOCK_GRACE, ActionLock.DEFAULT_GRACE_SEC) != grace)
+                panelPreferences.edit().putBoolean(ACTION_LOCK, on).putInt(ACTION_LOCK_GRACE, grace).apply()
+        }
+
         @JavascriptInterface
         fun battery(key: String): String {
             if (!ok(key)) return "{}"
@@ -1116,6 +1190,11 @@ class MainActivity : Activity(), SensorEventListener {
         private const val ASSET_HOST = "appassets.androidplatform.net"
         private const val PANEL_ORIGIN = "http://$ASSET_HOST"
         private const val STORAGE_MOVED = "storage-moved-to-http"
+        private const val ACTION_LOCK = "action-lock"
+        private const val ACTION_LOCK_GRACE = "action-lock-grace-sec"
+        private const val REQUEST_ACTION_UNLOCK = 4711
+        /** How long an action waits for the phone's check before it is refused. */
+        private const val UNLOCK_WAIT_MS = 60_000L
         private const val STORAGE_MOVE_FAILED = "storage-move-to-http-failed"
         private const val MOVED_KEYS = "phonebox-storage-move-done"
         private val NO_STORE = mapOf("Cache-Control" to "no-store")
@@ -1126,5 +1205,7 @@ class MainActivity : Activity(), SensorEventListener {
         private val PASSED_HEADERS = setOf("content-security-policy", "x-content-type-options")
         private val DOCUMENT_TYPES = setOf("text/html", "application/xhtml+xml", "image/svg+xml", "text/xml", "application/xml")
         private fun FORBIDDEN() = WebResourceResponse("text/plain", "utf-8", 403, "Forbidden", NO_STORE, java.io.ByteArrayInputStream(ByteArray(0)))
+        private fun NOT_CONFIRMED() = WebResourceResponse("application/json", "utf-8", 403, "Forbidden", NO_STORE,
+            java.io.ByteArrayInputStream("""{"ok":false,"error":"Not confirmed on the phone"}""".toByteArray()))
     }
 }

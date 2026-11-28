@@ -50,4 +50,7 @@
     <string name="bridge_last_off">Dernière notification : l\'interrupteur des notifications du Mac est désactivé</string>
     <string name="bridge_last_failed">La dernière notification n\'a pas atteint le Mac ; elle est conservée deux minutes</string>
     <string name="bridge_access_idle">L\'accès aux notifications est autorisé, mais Android n\'a pas encore démarré l\'écouteur. Rouvrez cet écran ou vérifiez le réglage de batterie de PhoneBox.</string>
+    <string name="action_lock_title">Confirmez votre identité</string>
+    <string name="action_lock_subtitle">PhoneBox en a besoin pour agir sur l\'ordinateur</string>
+    <string name="action_lock_no_lock">Configurez d\'abord un verrouillage de l\'écran sur ce téléphone. PhoneBox le demande avant d\'agir sur l\'ordinateur.</string>
 </resources>

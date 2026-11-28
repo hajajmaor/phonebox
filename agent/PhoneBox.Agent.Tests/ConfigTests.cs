@@ -607,6 +607,22 @@ public class ConfigTests
         Assert.Equal(expected, display.GetProperty("standby").GetString());
         Assert.Equal("power", c.Display.Standby); // the saved value is unchanged
     }
+
+    [Theory]
+    [InlineData("""{}""", false, 120)]
+    [InlineData("""{"display":{"actionLock":true,"actionLockGraceSec":30}}""", true, 30)]
+    [InlineData("""{"display":{"actionLock":true,"actionLockGraceSec":-5}}""", true, 0)]
+    [InlineData("""{"display":{"actionLock":true,"actionLockGraceSec":99999}}""", true, 900)]
+    public void ActionLockIsOffByDefaultClampedAndReachesThePhone(string json, bool on, int grace)
+    {
+        var c = Load(json);
+        Assert.Equal(on, c.Display.ActionLock);
+        Assert.Equal(grace, c.Display.ActionLockGraceSec);
+        // the phone enforces it, so it must be in what the phone receives
+        var display = JsonSerializer.SerializeToElement(c.ToPublic(), ConfigStore.WriteOpts).GetProperty("display");
+        Assert.Equal(on, display.GetProperty("actionLock").GetBoolean());
+        Assert.Equal(grace, display.GetProperty("actionLockGraceSec").GetInt32());
+    }
 }
 
 public class LanTests

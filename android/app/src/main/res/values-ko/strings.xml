@@ -50,4 +50,7 @@
     <string name="bridge_last_off">마지막 알림: Mac의 알림 스위치가 꺼져 있습니다</string>
     <string name="bridge_last_failed">마지막 알림이 Mac에 도착하지 못했습니다. 2분 동안 보관됩니다</string>
     <string name="bridge_access_idle">알림 접근은 허용되었지만 Android가 아직 리스너를 시작하지 않았습니다. 이 화면을 다시 열거나 PhoneBox의 배터리 설정을 확인하세요.</string>
+    <string name="action_lock_title">본인 확인</string>
+    <string name="action_lock_subtitle">PhoneBox가 컴퓨터에서 작업하려면 확인이 필요합니다</string>
+    <string name="action_lock_no_lock">먼저 이 휴대폰에 화면 잠금을 설정하세요. PhoneBox는 컴퓨터에서 작업하기 전에 확인을 요청합니다.</string>
 </resources>

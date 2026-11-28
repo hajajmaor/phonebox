@@ -50,4 +50,7 @@
     <string name="bridge_last_off">最近一条通知：Mac 的通知开关已关闭</string>
     <string name="bridge_last_failed">最近一条通知未能送达 Mac；它会保留两分钟</string>
     <string name="bridge_access_idle">已允许通知访问，但 Android 尚未启动监听服务。请再次打开此屏幕，或检查 PhoneBox 的电池设置。</string>
+    <string name="action_lock_title">确认是你本人</string>
+    <string name="action_lock_subtitle">PhoneBox 需要验证后才能在电脑上执行操作</string>
+    <string name="action_lock_no_lock">请先在这部手机上设置屏幕锁。PhoneBox 在电脑上执行操作前会要求验证。</string>
 </resources>

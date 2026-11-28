@@ -50,4 +50,7 @@
     <string name="bridge_last_off">Notifikasi terakhir: sakelar notifikasi Mac mati</string>
     <string name="bridge_last_failed">Notifikasi terakhir tidak sampai ke Mac; disimpan selama dua menit</string>
     <string name="bridge_access_idle">Akses notifikasi diizinkan, tetapi Android belum memulai pendengarnya. Buka layar ini lagi, atau periksa pengaturan baterai PhoneBox.</string>
+    <string name="action_lock_title">Konfirmasi bahwa ini Anda</string>
+    <string name="action_lock_subtitle">PhoneBox memerlukan ini untuk bertindak di komputer</string>
+    <string name="action_lock_no_lock">Atur kunci layar di ponsel ini terlebih dahulu. PhoneBox memintanya sebelum bertindak di komputer.</string>
 </resources>

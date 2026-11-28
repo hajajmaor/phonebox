@@ -52,4 +52,7 @@
     <string name="bridge_last_off">Thông báo gần nhất: công tắc thông báo của Mac đang tắt</string>
     <string name="bridge_last_failed">Thông báo gần nhất không tới được Mac; nó được giữ hai phút</string>
     <string name="bridge_access_idle">Đã cho phép truy cập thông báo, nhưng Android chưa khởi động bộ lắng nghe. Hãy mở lại màn hình này hoặc kiểm tra cài đặt pin của PhoneBox.</string>
+    <string name="action_lock_title">Xác nhận đó là bạn</string>
+    <string name="action_lock_subtitle">PhoneBox cần điều này để thao tác trên máy tính</string>
+    <string name="action_lock_no_lock">Hãy thiết lập khóa màn hình trên điện thoại này trước. PhoneBox sẽ yêu cầu trước khi thao tác trên máy tính.</string>
 </resources>
