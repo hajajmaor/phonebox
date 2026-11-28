@@ -53,4 +53,6 @@
     <string name="action_lock_title">Siz olduğunuzu doğrulayın</string>
     <string name="action_lock_subtitle">PhoneBox\'ın bilgisayarda işlem yapması için bu gerekli</string>
     <string name="action_lock_no_lock">Önce bu telefonda bir ekran kilidi ayarlayın. PhoneBox bilgisayarda işlem yapmadan önce bunu ister.</string>
+    <string name="action_lock_switch">Bilgisayardaki işlemlerden önce parmak izi</string>
+    <string name="action_lock_help">Kısayollar, bir kodlama ajanının isteğindeki İzin ver, dikte, uygulama açma, işlem sonlandırma ve oyun başlatma parmak izinizi, yüzünüzü veya PIN\'inizi bekler. Reddet ve yalnızca bilgi gösteren her şey hemen çalışmaya devam eder. Panel ekranda kaldığı sürece bir kilit açma 2 dakika geçerlidir. Ekran kilidi gerekir; bunu kapatmak da onu ister.</string>
 </resources>

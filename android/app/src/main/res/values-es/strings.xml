@@ -53,4 +53,6 @@
     <string name="action_lock_title">Confirma que eres tú</string>
     <string name="action_lock_subtitle">PhoneBox lo necesita para actuar en el ordenador</string>
     <string name="action_lock_no_lock">Configura primero un bloqueo de pantalla en este teléfono. PhoneBox lo pide antes de actuar en el ordenador.</string>
+    <string name="action_lock_switch">Huella antes de las acciones en el ordenador</string>
+    <string name="action_lock_help">Los atajos, Permitir en la solicitud de un agente de código, el dictado, abrir aplicaciones, finalizar procesos e iniciar juegos esperan tu huella, tu cara o tu PIN. Denegar y todo lo que solo muestra información siguen funcionando al instante. Un desbloqueo dura 2 minutos mientras el panel siga en pantalla. Necesita un bloqueo de pantalla; desactivarlo también lo pide.</string>
 </resources>

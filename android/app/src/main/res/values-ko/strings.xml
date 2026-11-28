@@ -53,4 +53,6 @@
     <string name="action_lock_title">본인 확인</string>
     <string name="action_lock_subtitle">PhoneBox가 컴퓨터에서 작업하려면 확인이 필요합니다</string>
     <string name="action_lock_no_lock">먼저 이 휴대폰에 화면 잠금을 설정하세요. PhoneBox는 컴퓨터에서 작업하기 전에 확인을 요청합니다.</string>
+    <string name="action_lock_switch">컴퓨터 작업 전 지문 확인</string>
+    <string name="action_lock_help">바로 가기, 코딩 에이전트 요청의 허용, 받아쓰기, 앱 열기, 프로세스 종료, 게임 실행은 지문, 얼굴 또는 PIN 인증을 기다립니다. 거부와 정보만 보여 주는 기능은 계속 바로 작동합니다. 패널이 화면에 있는 동안 한 번의 잠금 해제는 2분간 유지됩니다. 화면 잠금이 필요하며, 이 설정을 끌 때도 확인을 요청합니다.</string>
 </resources>

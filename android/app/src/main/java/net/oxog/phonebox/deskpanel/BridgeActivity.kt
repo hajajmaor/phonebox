@@ -20,6 +20,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 
 /**
  * The phone's "Phone bridge" screen: the clipboard switch, a short how-to, and an honest status line (whether the
@@ -37,6 +38,8 @@ class BridgeActivity : Activity() {
     private lateinit var lastDot: View
     private lateinit var restrictedHelp: TextView
     private lateinit var appInfoButton: Button
+    private lateinit var lockSwitch: Switch
+    private var lockReverting = false
     private val handler = Handler(Looper.getMainLooper())
     private val theme by lazy { BridgeTheme(this) }
     private fun dp(v: Int) = theme.dp(v)
@@ -212,6 +215,9 @@ class BridgeActivity : Activity() {
             statusRow({ mediaDot = it }, { mediaStatus = it }),
             primaryButton(getString(R.string.bridge_access_button)) { openNotificationAccess() },
         ), 12)
+        // ---- the phone's fingerprint or screen lock before the panel acts on the computer (ActionLock)
+        lockSwitch = switchRow(getString(R.string.action_lock_switch), BridgePrefs.actionLockEnabled(this)) { on -> onLockSwitch(on) }
+        add(card(lockSwitch, label(getString(R.string.action_lock_help), 13f, mutedColor)), 12)
         // the scroll view, not the column, keeps clear of the bars: with the padding on the column the cards scroll up under the clock
         val scroll = ScrollView(this).apply { setBackgroundColor(theme.page); isFillViewport = true; addView(column) }
         theme.keepClearOfSystemBars(scroll)
@@ -236,6 +242,29 @@ class BridgeActivity : Activity() {
         if (Build.VERSION.SDK_INT < 23 || !BridgePrefs.notificationsEnabled(this) || ContactNames.allowed(this) || BridgePrefs.askedContacts(this)) return
         BridgePrefs.setAskedContacts(this)
         requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), 2)
+    }
+
+    /** Turning the lock on needs a screen lock to check against; turning it off needs the check itself. */
+    private fun onLockSwitch(on: Boolean) {
+        if (lockReverting) return
+        if (on) {
+            if (DeviceCheck.available(this)) BridgePrefs.setActionLockEnabled(this, true)
+            else {
+                Toast.makeText(this, R.string.action_lock_no_lock, Toast.LENGTH_LONG).show()
+                revertLockSwitch(false)
+            }
+        } else DeviceCheck.ask(this) { ok -> if (ok) BridgePrefs.setActionLockEnabled(this, false) else revertLockSwitch(true) }
+    }
+
+    private fun revertLockSwitch(checked: Boolean) {
+        lockReverting = true
+        lockSwitch.isChecked = checked
+        lockReverting = false
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        DeviceCheck.onActivityResult(requestCode, resultCode)
     }
 
     override fun onPause() {

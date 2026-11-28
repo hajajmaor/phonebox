@@ -271,13 +271,6 @@ public sealed class DisplayConfig
     /// <summary>Seconds the computer may be absent before the hold is released. Debounces a host reboot and a
     /// network hiccup; the system's own screen-off timeout is what actually sleeps the display.</summary>
     public int StandbyGraceSec { get; set; } = 30;
-    /// <summary>The phone asks for its fingerprint, face or screen lock before an action that does something on this
-    /// computer (a shortcut, a coding agent's Allow, dictation, opening an app, ending a process, starting a game).
-    /// A setting here rather than on the phone, so that someone holding an unlocked phone cannot turn it off.
-    /// Off by default, so nothing changes.</summary>
-    public bool ActionLock { get; set; }
-    /// <summary>Seconds one unlock covers the next actions; 0 asks every time.</summary>
-    public int ActionLockGraceSec { get; set; } = 120;
         /// <summary>
     /// The display settings as the phone should see them. Standby only works with a phone named in Settings
     /// (deviceSerial), so without one the phone is told "off": the app must not release its keep-awake hold
@@ -1003,7 +996,6 @@ public sealed partial class ConfigStore(string path)
         c.Display.FinishSoundVolume = Math.Clamp(c.Display.FinishSoundVolume, 10, 100);
         c.Display.Standby = c.Display.Standby?.Trim().ToLowerInvariant() switch { "power" => "power", "data" => "data", _ => "off" };
         c.Display.StandbyGraceSec = Math.Clamp(c.Display.StandbyGraceSec, 3, 600);
-        c.Display.ActionLockGraceSec = Math.Clamp(c.Display.ActionLockGraceSec, 0, 900);
         c.Lan ??= new();
         c.Updates ??= new();
         c.Ping ??= new();

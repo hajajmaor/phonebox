@@ -53,4 +53,6 @@
     <string name="action_lock_title">Conferma la tua identità</string>
     <string name="action_lock_subtitle">PhoneBox ne ha bisogno per agire sul computer</string>
     <string name="action_lock_no_lock">Imposta prima un blocco schermo su questo telefono. PhoneBox lo chiede prima di agire sul computer.</string>
+    <string name="action_lock_switch">Impronta prima delle azioni sul computer</string>
+    <string name="action_lock_help">Le scorciatoie, Consenti sulla richiesta di un agente di programmazione, la dettatura, l\'apertura di app, la chiusura di processi e l\'avvio di giochi attendono la tua impronta, il tuo volto o il PIN. Nega e tutto ciò che mostra solo informazioni funzionano ancora subito. Uno sblocco dura 2 minuti finché il pannello resta sullo schermo. Serve un blocco schermo; anche disattivarlo lo chiede.</string>
 </resources>

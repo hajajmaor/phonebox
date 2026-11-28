@@ -53,4 +53,6 @@
     <string name="action_lock_title">Konfirmasi bahwa ini Anda</string>
     <string name="action_lock_subtitle">PhoneBox memerlukan ini untuk bertindak di komputer</string>
     <string name="action_lock_no_lock">Atur kunci layar di ponsel ini terlebih dahulu. PhoneBox memintanya sebelum bertindak di komputer.</string>
+    <string name="action_lock_switch">Sidik jari sebelum tindakan di komputer</string>
+    <string name="action_lock_help">Pintasan, Izinkan pada permintaan agen pemrograman, dikte, membuka aplikasi, mengakhiri proses, dan memulai game menunggu sidik jari, wajah, atau PIN Anda. Tolak dan semua yang hanya menampilkan informasi tetap langsung berfungsi. Satu kali buka kunci berlaku 2 menit selama panel tetap di layar. Memerlukan kunci layar; mematikan ini juga memintanya.</string>
 </resources>

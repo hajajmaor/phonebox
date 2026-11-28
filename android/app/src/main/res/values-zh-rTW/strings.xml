@@ -53,4 +53,6 @@
     <string name="action_lock_title">確認是你本人</string>
     <string name="action_lock_subtitle">PhoneBox 需要驗證後才能在電腦上執行操作</string>
     <string name="action_lock_no_lock">請先在這支手機上設定螢幕鎖定。PhoneBox 在電腦上執行操作前會要求驗證。</string>
+    <string name="action_lock_switch">在電腦上執行操作前驗證指紋</string>
+    <string name="action_lock_help">捷徑、在程式設計代理的請求上按「允許」、聽寫、開啟應用程式、結束程序和啟動遊戲都會等待你的指紋、臉部或 PIN 驗證。「拒絕」以及只顯示資訊的功能仍會立即生效。面板留在螢幕上時，一次解鎖有效 2 分鐘。需要螢幕鎖定；關閉此選項也需要驗證。</string>
 </resources>

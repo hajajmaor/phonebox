@@ -6,7 +6,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The opt-in check of the phone's fingerprint, face or screen lock before the panel does something on the computer
- * (display.actionLock, set on the computer only, so that someone holding an unlocked phone cannot turn it off).
+ * (the switch on the Phone bridge screen; turning it off asks for the same check, so someone holding the unlocked phone cannot).
  * Every request of the panel goes through MainActivity.proxy, so the check sits there and no widget reaches these
  * routes without it. Reading stays free, and so does Deny on a coding agent's prompt.
  *

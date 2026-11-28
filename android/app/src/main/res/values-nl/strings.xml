@@ -53,4 +53,6 @@
     <string name="action_lock_title">Bevestig dat jij het bent</string>
     <string name="action_lock_subtitle">PhoneBox heeft dit nodig om iets op de computer te doen</string>
     <string name="action_lock_no_lock">Stel eerst een schermvergrendeling in op deze telefoon. PhoneBox vraagt erom voordat het iets op de computer doet.</string>
+    <string name="action_lock_switch">Vingerafdruk vóór acties op de computer</string>
+    <string name="action_lock_help">Snelkoppelingen, Toestaan bij een verzoek van een codeeragent, dicteren, apps openen, processen beëindigen en games starten wachten op je vingerafdruk, gezicht of pincode. Weigeren en alles wat alleen informatie toont, werken nog steeds meteen. Eén ontgrendeling geldt 2 minuten zolang het paneel op het scherm blijft. Vereist een schermvergrendeling; uitschakelen vraagt er ook om.</string>
 </resources>

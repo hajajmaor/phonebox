@@ -53,4 +53,6 @@
     <string name="action_lock_title">Confirmez votre identité</string>
     <string name="action_lock_subtitle">PhoneBox en a besoin pour agir sur l\'ordinateur</string>
     <string name="action_lock_no_lock">Configurez d\'abord un verrouillage de l\'écran sur ce téléphone. PhoneBox le demande avant d\'agir sur l\'ordinateur.</string>
+    <string name="action_lock_switch">Empreinte avant les actions sur l\'ordinateur</string>
+    <string name="action_lock_help">Les raccourcis, Autoriser sur la demande d\'un agent de code, la dictée, l\'ouverture d\'applications, l\'arrêt de processus et le lancement de jeux attendent votre empreinte, votre visage ou votre code PIN. Refuser et tout ce qui ne fait qu\'afficher des informations fonctionnent toujours immédiatement. Un déverrouillage dure 2 minutes tant que le panneau reste à l\'écran. Nécessite un verrouillage de l\'écran ; le désactiver le demande aussi.</string>
 </resources>

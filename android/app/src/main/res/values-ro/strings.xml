@@ -53,4 +53,6 @@
     <string name="action_lock_title">Confirmă că ești tu</string>
     <string name="action_lock_subtitle">PhoneBox are nevoie de asta pentru a acționa pe computer</string>
     <string name="action_lock_no_lock">Configurează mai întâi o blocare a ecranului pe acest telefon. PhoneBox o cere înainte de a acționa pe computer.</string>
+    <string name="action_lock_switch">Amprentă înainte de acțiunile pe computer</string>
+    <string name="action_lock_help">Comenzile rapide, Permite la solicitarea unui agent de programare, dictarea, deschiderea aplicațiilor, oprirea proceselor și pornirea jocurilor așteaptă amprenta, fața sau PIN-ul tău. Refuză și tot ce doar afișează informații funcționează în continuare imediat. O deblocare durează 2 minute cât timp panoul rămâne pe ecran. Necesită o blocare a ecranului; dezactivarea o cere și ea.</string>
 </resources>

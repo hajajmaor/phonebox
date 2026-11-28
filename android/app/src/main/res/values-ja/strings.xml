@@ -53,4 +53,6 @@
     <string name="action_lock_title">本人確認</string>
     <string name="action_lock_subtitle">PhoneBox がコンピューターで操作を行うために必要です</string>
     <string name="action_lock_no_lock">先にこのスマートフォンで画面ロックを設定してください。PhoneBox はコンピューターで操作を行う前に認証を求めます。</string>
+    <string name="action_lock_switch">コンピューターでの操作前に指紋認証</string>
+    <string name="action_lock_help">ショートカット、コーディングエージェントの確認での「許可」、音声入力、アプリを開く、プロセスの終了、ゲームの起動は、指紋、顔、または PIN による認証を待ちます。「拒否」と情報を表示するだけの機能はこれまでどおりすぐに動作します。パネルが画面に表示されている間、1 回のロック解除は 2 分間有効です。画面ロックが必要です。この設定をオフにするときも認証を求めます。</string>
 </resources>

@@ -53,4 +53,6 @@
     <string name="action_lock_title">Confirme que é você</string>
     <string name="action_lock_subtitle">O PhoneBox precisa disto para agir no computador</string>
     <string name="action_lock_no_lock">Configure primeiro um bloqueio de ecrã neste telemóvel. O PhoneBox pede-o antes de agir no computador.</string>
+    <string name="action_lock_switch">Impressão digital antes de ações no computador</string>
+    <string name="action_lock_help">Os atalhos, Permitir no pedido de um agente de programação, o ditado, abrir aplicações, terminar processos e iniciar jogos esperam pela sua impressão digital, rosto ou PIN. Recusar e tudo o que apenas mostra informação continuam a funcionar de imediato. Um desbloqueio dura 2 minutos enquanto o painel estiver no ecrã. Precisa de um bloqueio de ecrã; desligar isto também o pede.</string>
 </resources>

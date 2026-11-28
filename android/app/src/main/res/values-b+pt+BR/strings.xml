@@ -55,4 +55,6 @@
     <string name="action_lock_title">Confirme que é você</string>
     <string name="action_lock_subtitle">O PhoneBox precisa disso para agir no computador</string>
     <string name="action_lock_no_lock">Configure primeiro um bloqueio de tela neste celular. O PhoneBox pede isso antes de agir no computador.</string>
+    <string name="action_lock_switch">Digital antes de ações no computador</string>
+    <string name="action_lock_help">Atalhos, Permitir na solicitação de um agente de programação, ditado, abrir apps, encerrar processos e iniciar jogos aguardam sua digital, rosto ou PIN. Negar e tudo o que só mostra informações continuam funcionando na hora. Um desbloqueio dura 2 minutos enquanto o painel estiver na tela. Precisa de um bloqueio de tela; desativar isso também pede.</string>
 </resources>

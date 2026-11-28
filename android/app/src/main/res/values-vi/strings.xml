@@ -55,4 +55,6 @@
     <string name="action_lock_title">Xác nhận đó là bạn</string>
     <string name="action_lock_subtitle">PhoneBox cần điều này để thao tác trên máy tính</string>
     <string name="action_lock_no_lock">Hãy thiết lập khóa màn hình trên điện thoại này trước. PhoneBox sẽ yêu cầu trước khi thao tác trên máy tính.</string>
+    <string name="action_lock_switch">Vân tay trước khi thao tác trên máy tính</string>
+    <string name="action_lock_help">Phím tắt, Cho phép trên yêu cầu của tác nhân lập trình, đọc chính tả, mở ứng dụng, kết thúc tiến trình và khởi chạy trò chơi sẽ chờ vân tay, khuôn mặt hoặc mã PIN của bạn. Từ chối và mọi thứ chỉ hiển thị thông tin vẫn hoạt động ngay lập tức. Một lần mở khóa có hiệu lực 2 phút khi bảng điều khiển vẫn trên màn hình. Cần khóa màn hình; tắt tính năng này cũng sẽ yêu cầu xác minh.</string>
 </resources>

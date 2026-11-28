@@ -59,4 +59,6 @@
     <string name="action_lock_title">Confirm it\'s you</string>
     <string name="action_lock_subtitle">PhoneBox needs this to act on the computer</string>
     <string name="action_lock_no_lock">Set up a screen lock on this phone first. PhoneBox asks for it before acting on the computer.</string>
+    <string name="action_lock_switch">Fingerprint before actions on the computer</string>
+    <string name="action_lock_help">Shortcuts, Allow on a coding agent\'s prompt, dictation, opening apps, ending processes and starting games wait for your fingerprint, face or PIN. Deny and everything that only shows information still work at once. One unlock lasts 2 minutes while the panel stays on screen. Needs a screen lock; turning this off asks for it too.</string>
 </resources>

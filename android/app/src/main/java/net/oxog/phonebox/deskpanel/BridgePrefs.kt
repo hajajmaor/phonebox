@@ -48,6 +48,16 @@ object BridgePrefs {
         PhoneMediaMonitor.sync(context)
     }
 
+    /**
+     * Ask for the phone's fingerprint, face or screen lock before the panel acts on the computer (see [ActionLock]). Off
+     * until the owner turns it on; turning it off asks for the same check, so someone holding the unlocked phone cannot.
+     */
+    fun actionLockEnabled(context: Context): Boolean = prefs(context).getBoolean("actionLock", false)
+
+    fun setActionLockEnabled(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean("actionLock", on).apply()
+    }
+
     /** Whether the phone has asked for Contacts already: it asks once, and the owner can still allow it in Android's settings. */
     fun askedContacts(context: Context): Boolean = prefs(context).getBoolean("askedContacts", false)
 

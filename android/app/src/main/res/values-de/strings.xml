@@ -53,4 +53,6 @@
     <string name="action_lock_title">Bestätige, dass du es bist</string>
     <string name="action_lock_subtitle">PhoneBox braucht das, um auf dem Computer etwas auszuführen</string>
     <string name="action_lock_no_lock">Richte zuerst eine Displaysperre auf diesem Telefon ein. PhoneBox fragt danach, bevor es auf dem Computer etwas ausführt.</string>
+    <string name="action_lock_switch">Fingerabdruck vor Aktionen auf dem Computer</string>
+    <string name="action_lock_help">Verknüpfungen, Erlauben bei der Anfrage eines Coding-Agenten, Diktieren, Apps öffnen, Prozesse beenden und Spiele starten warten auf deinen Fingerabdruck, dein Gesicht oder deine PIN. Ablehnen und alles, was nur Informationen anzeigt, funktioniert weiterhin sofort. Eine Entsperrung gilt 2 Minuten, solange das Panel auf dem Bildschirm bleibt. Braucht eine Displaysperre; auch das Ausschalten fragt danach.</string>
 </resources>
